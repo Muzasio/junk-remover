@@ -8,6 +8,8 @@
 ![PySide6](https://img.shields.io/badge/GUI-PySide6-41cd52)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
+![junk-remover window](docs/images/screenshot.png)
+
 ## What is junk-remover?
 
 Over time, Linux fills up with old package files, build caches, logs, crash dumps, apps installed twice, and apps you forgot about.
