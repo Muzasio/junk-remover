@@ -1,0 +1,6 @@
+# Packages to remove on a fresh CachyOS install.
+# One package per line. Text after # is the reason.
+# A package other packages need is kept, unless they are also in this list.
+# Core packages (base, linux*, systemd, pacman, sudo, ...) are always protected.
+
+gpsd        # GPS daemon, not needed on a desktop PC

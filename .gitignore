@@ -1,0 +1,7 @@
+# docs stay local, only screenshots are uploaded
+/docs/*
+!/docs/images/
+*.log
+*.bak
+__pycache__/
+*.pyc

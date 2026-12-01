@@ -1,0 +1,76 @@
+# Packages junk-remover never removes (GUI and CLI both read this file).
+# One name per line. A * matches any text (linux-* = every kernel package).
+# Text after # is a comment. If this file is missing or broken, package removal is refused.
+
+# boot, kernel, init
+base
+base-devel
+filesystem
+linux
+linux-*
+mkinitcpio
+dracut
+grub
+limine
+limine-mkinitcpio-hook
+limine-snapper-sync
+systemd-boot*
+efibootmgr
+plymouth
+amd-ucode
+intel-ucode
+sof-firmware
+chwd
+
+# core system
+glibc
+bash
+coreutils
+util-linux
+shadow
+pam
+sudo
+systemd
+systemd-libs
+systemd-sysvcompat
+polkit
+dbus
+dbus-broker*
+device-mapper
+
+# packages and keys
+pacman
+pacman-mirrorlist
+archlinux-keyring
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v*-mirrorlist
+cachyos-hooks
+cachyos-settings
+flatpak
+
+# disks
+btrfs-progs
+cryptsetup
+lvm2
+e2fsprogs
+dosfstools
+snapper
+
+# network and firewall
+networkmanager
+iptables
+ufw
+openssh
+
+# desktop, graphics, sound
+plasma-desktop
+plasma-workspace
+sddm
+kwin
+wayland
+mesa
+nvidia*
+lib32-nvidia*
+pipewire
+wireplumber

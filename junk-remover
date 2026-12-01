@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# junk-remover: small, safe system junk cleaner.
+# Dry-run by default: shows what it would clean. Use --apply to clean.
+set -euo pipefail
+umask 077
+IFS=$' \t\n'
+# Fixed PATH: no command hijack from the user's PATH (we call sudo).
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+export PATH LC_NUMERIC=C
+
+VERSION=0.1.0
+BASE_DIR="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
+
+APPLY=0 ASSUME_YES=0 ONLY="" SKIP="" LIST_ONLY=0
+
+usage() {
+    cat <<EOF
+junk-remover $VERSION: clean system junk safely.
+
+Usage: junk-remover [options]
+
+  (no option)       dry run: show what would be cleaned, change nothing
+  -a, --apply       really clean (asks before removing packages or Trash)
+  -y, --yes         answer yes to all questions (use with --apply)
+  -o, --only LIST   only these targets, comma separated (e.g. pkgcache,aur)
+  -s, --skip LIST   skip these targets
+  -k, --keep N      pacman cache: versions to keep per package (default 2)
+  -j, --journal T   journal: keep this long (default 2weeks, e.g. 7days)
+  -l, --list        list targets and exit
+      --no-color    plain output
+  -h, --help        this help
+EOF
+}
+
+need_arg() { [[ $# -ge 2 && -n "$2" ]] || { echo "error: $1 needs a value" >&2; exit 2; }; }
+
+while (( $# )); do
+    case "$1" in
+        -a|--apply) APPLY=1 ;;
+        -y|--yes) ASSUME_YES=1 ;;
+        -o|--only) need_arg "$@"; ONLY="$2"; shift ;;
+        -s|--skip) need_arg "$@"; SKIP="$2"; shift ;;
+        -k|--keep) need_arg "$@"
+            [[ "$2" =~ ^[0-9]$ ]] || { echo "error: --keep must be 0-9" >&2; exit 2; }
+            KEEP_VERSIONS="$2"; shift ;;
+        -j|--journal) need_arg "$@"
+            [[ "$2" =~ ^[0-9]{1,4}(s|min|h|days?|weeks?|months?|years?)$ ]] \
+                || { echo "error: --journal like 7days, 2weeks, 1month" >&2; exit 2; }
+            JOURNAL_KEEP="$2"; shift ;;
+        -l|--list) LIST_ONLY=1 ;;
+        --no-color) NO_COLOR=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "error: unknown option: $1 (see --help)" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+# shellcheck source=lib/common.sh
+. "$BASE_DIR/lib/common.sh"
+
+# ---------- safety checks ----------
+(( EUID != 0 )) || die "run as your normal user; it asks for sudo only where needed"
+[[ -n "${HOME:-}" && "$HOME" == /* && -d "$HOME" && "$(readlink -m -- "$HOME")" == "$HOME" ]] \
+    || die "HOME is not a plain absolute folder"
+[[ -O "$HOME" ]] || die "HOME is not owned by you"
+
+# One run at a time (lock on the script itself, no temp file needed).
+exec 9<"$BASE_DIR/junk-remover"
+flock -n 9 || die "another junk-remover is running"
+
+# ---------- distro ----------
+os_field() { sed -nE "s/^$1=\"?([^\"]*)\"?$/\1/p" /etc/os-release 2>/dev/null | head -n1; }
+OS_ID=$(os_field ID); OS_LIKE=$(os_field ID_LIKE)
+case " $OS_ID $OS_LIKE " in
+    *" arch "*|*" cachyos "*) DISTRO=arch ;;
+    *) die "unsupported distro: ${OS_ID:-unknown} (supported: Arch, CachyOS)" ;;
+esac
+# shellcheck source=distros/arch.sh
+. "$BASE_DIR/distros/$DISTRO.sh"
+
+if (( LIST_ONLY )); then
+    for t in "${TARGETS[@]}"; do printf '  %-11s %s\n' "$t" "${TARGET_DESC[$t]}"; done
+    exit 0
+fi
+
+# ---------- pick targets ----------
+in_csv() { [[ ",$2," == *",$1,"* ]]; }
+IFS=, read -ra PICKED <<<"$ONLY,$SKIP"     # split on commas only: no glob, no word split
+for x in "${PICKED[@]}"; do
+    [[ -n "$x" ]] || continue
+    [[ -n "${TARGET_DESC[$x]+set}" ]] || die "unknown target: $x (see --list)"
+done
+RUN=()
+for t in "${TARGETS[@]}"; do
+    [[ -z "$ONLY" ]] || in_csv "$t" "$ONLY" || continue
+    in_csv "$t" "$SKIP" && continue
+    RUN+=("$t")
+done
+(( ${#RUN[@]} )) || die "no targets selected"
+
+# ---------- run ----------
+if (( APPLY )); then
+    say "${C_B}junk-remover${C_0}: ${C_R}APPLY mode${C_0} ($OS_ID)"
+    # Ask for the sudo password once, only if a system target is selected.
+    for t in "${RUN[@]}"; do
+        if in_csv "$t" "$ROOT_TARGETS"; then sudo -v || die "sudo needed for $t"; break; fi
+    done
+else
+    say "${C_B}junk-remover${C_0}: dry run, nothing is changed ($OS_ID). Add --apply to clean."
+fi
+
+for t in "${RUN[@]}"; do
+    head1 "$t: ${TARGET_DESC[$t]}"
+    "clean_$t" || warn "$t had a problem; continuing"
+done
+
+if (( APPLY )); then
+    say $'\n'"${C_B}Cleaned up to about $(hsize "$TOTAL_BYTES").${C_0}"
+else
+    say $'\n'"${C_B}Can free about $(hsize "$TOTAL_BYTES")${C_0} (journal + flatpak not counted)."
+fi

@@ -1,0 +1,239 @@
+# junk-remover knowledge file. Edit freely; the GUI reads it on every scan.
+#
+# [group.<id>]   apps that do the same job. "normal" = how many is normal to have.
+# [same_app]     Flatpak id = [pacman names] for the same program (finds apps installed twice).
+# [note."name"]  your own verdict and reason for one package or Flatpak id.
+#                verdict: junk | review | big | keep
+# [protected]    your extra never-removable names (* matches any text). System list: lists/protected.list
+
+[settings]
+big_bytes = 1_000_000_000   # items bigger than this get the "Big" hint
+
+[group.browser]
+title = "Web browser"
+normal = 2
+note = "One main browser and one spare (or Tor) is enough for most people."
+members = ["firefox", "org.mozilla.firefox", "brave-bin", "brave", "com.brave.browser", "chromium",
+  "org.chromium.chromium", "google-chrome", "com.google.chrome", "com.microsoft.edge",
+  "microsoft-edge-stable-bin", "falkon", "org.kde.falkon", "vivaldi", "com.vivaldi.vivaldi",
+  "librewolf", "librewolf-bin", "io.gitlab.librewolf-community", "zen-browser-bin", "app.zen_browser.zen",
+  "epiphany", "org.gnome.epiphany", "torbrowser-launcher", "com.github.micahflee.torbrowser-launcher",
+  "ungoogled-chromium", "opera", "floorp", "one.ablaze.floorp", "mullvad-browser-bin"]
+
+[group.terminal]
+title = "Terminal"
+normal = 2
+note = "Keep your main terminal and Konsole (KDE uses it)."
+members = ["konsole", "kitty", "alacritty", "xterm", "wezterm", "foot", "ghostty", "gnome-terminal",
+  "terminator", "tilix", "yakuake", "rxvt-unicode", "st"]
+
+[group.video]
+title = "Video player"
+normal = 2
+note = "mpv or VLC covers almost everything."
+members = ["mpv", "io.mpv.mpv", "vlc", "org.videolan.vlc", "haruna", "org.kde.haruna", "celluloid",
+  "io.github.celluloid_player.celluloid", "smplayer", "totem", "dragon", "showtime"]
+
+[group.office]
+title = "Office suite"
+normal = 1
+note = "One office suite is enough."
+members = ["libreoffice-fresh", "libreoffice-still", "org.libreoffice.libreoffice", "onlyoffice-bin",
+  "org.onlyoffice.desktopeditors", "wps-office", "calligra"]
+
+[group.aurhelper]
+title = "AUR helper"
+normal = 1
+note = "paru and yay do the same job. Keep one."
+members = ["paru", "paru-bin", "yay", "yay-bin", "pikaur", "trizen", "aura"]
+
+[group.pkggui]
+title = "Package manager app"
+normal = 1
+note = "Graphical package managers do the same job."
+members = ["octopi", "pamac-aur", "pamac-all", "discover", "gnome-software", "bauh"]
+
+[group.remote]
+title = "Remote desktop / streaming"
+normal = 2
+note = "Keep the ones you really connect with."
+members = ["rustdesk", "rustdesk-bin", "remmina", "org.remmina.remmina", "freerdp", "xpra", "moonlight-qt",
+  "com.moonlight_stream.moonlight", "sunshine", "anydesk-bin", "teamviewer", "krdc", "krfb"]
+
+[group.wine]
+title = "Windows app runner"
+normal = 1
+note = "Bottles, Lutris and Heroic all run Windows apps."
+members = ["bottles", "com.usebottles.bottles", "lutris", "net.lutris.lutris", "heroic-games-launcher-bin",
+  "com.heroicgameslauncher.hgl", "playonlinux"]
+
+[group.roblox]
+title = "Roblox launcher"
+normal = 1
+note = "Sober and Vinegar both run Roblox (Sober = player, Vinegar = Studio)."
+members = ["org.vinegarhq.sober", "org.vinegarhq.vinegar"]
+
+[group.discord]
+title = "Discord client"
+normal = 1
+note = "Vesktop and Discord are both Discord clients."
+members = ["discord", "com.discordapp.discord", "vesktop", "vesktop-bin", "dev.vencord.vesktop",
+  "webcord", "io.github.spacingbat3.webcord", "legcord", "armcord"]
+
+[group.screenshot]
+title = "Screenshot tool"
+normal = 1
+note = "Spectacle is KDE's built-in tool."
+members = ["spectacle", "flameshot", "org.flameshot.flameshot", "ksnip", "gnome-screenshot"]
+
+[group.pdf]
+title = "PDF viewer"
+normal = 1
+note = "One PDF viewer is enough."
+members = ["okular", "zathura", "evince", "org.gnome.evince", "mupdf", "qpdfview", "com.github.xournalpp.xournalpp"]
+
+[group.imageviewer]
+title = "Image viewer"
+normal = 1
+note = "Gwenview is KDE's built-in viewer."
+members = ["gwenview", "loupe", "org.gnome.loupe", "nomacs", "qimgv", "feh", "eog"]
+
+[group.audiograph]
+title = "Audio patchbay (PipeWire)"
+normal = 1
+note = "Helvum and qpwgraph do the same job."
+members = ["helvum", "org.pipewire.helvum", "qpwgraph", "org.rncbc.qpwgraph", "carla", "coppwr"]
+
+[group.audiofx]
+title = "Audio effects / equalizer"
+normal = 1
+note = "EasyEffects and JamesDSP both add system-wide effects. Running both doubles the work."
+members = ["easyeffects", "com.github.wwmm.easyeffects", "jamesdsp", "me.timschneeberger.jdsp4linux"]
+
+[group.diskusage]
+title = "Disk usage viewer"
+normal = 1
+note = "Filelight is KDE's built-in one."
+members = ["filelight", "baobab", "org.gnome.baobab", "qdirstat", "ncdu", "gdu", "duf"]
+
+[group.sysmon]
+title = "System monitor"
+normal = 2
+note = "Keep one terminal and one graphical monitor."
+members = ["btop", "htop", "glances", "io.missioncenter.missioncenter", "mission-center",
+  "plasma-systemmonitor", "gnome-system-monitor", "bottom", "nvtop"]
+
+[group.vm]
+title = "Virtual machines"
+normal = 1
+note = "virt-manager and GNOME Boxes both drive QEMU/KVM."
+members = ["virt-manager", "gnome-boxes", "org.gnome.boxes", "virtualbox", "vmware-workstation"]
+
+[group.notes]
+title = "Notes / Markdown editor"
+normal = 1
+note = "Obsidian and MarkText both edit Markdown."
+members = ["md.obsidian.obsidian", "obsidian", "com.github.marktext.marktext", "marktext", "ghostwriter",
+  "joplin", "logseq-desktop-bin", "zettlr", "apostrophe"]
+
+[group.editor]
+title = "Code / text editor (GUI)"
+normal = 2
+members = ["kate", "kwrite", "visual-studio-code-bin", "code", "com.visualstudio.code", "vscodium-bin",
+  "com.vscodium.codium", "zed", "sublime-text-4", "gedit", "gnome-text-editor", "geany"]
+
+[group.termeditor]
+title = "Terminal text editor"
+normal = 2
+members = ["nano", "vim", "neovim", "micro", "helix", "emacs", "kakoune"]
+
+[group.download]
+title = "Download manager"
+normal = 1
+members = ["motrix", "motrix-bin", "net.agalwood.motrix", "qbittorrent", "transmission-qt", "ktorrent",
+  "org.qbittorrent.qbittorrent", "fragments", "de.haeckerfelix.fragments"]
+
+[group.drawing]
+title = "Drawing / paint"
+normal = 1
+members = ["com.github.maoschanz.drawing", "drawing", "kolourpaint", "pinta", "com.github.PintaProject.Pinta"]
+
+[group.chat]
+title = "Messenger"
+normal = 3
+members = ["telegram-desktop", "org.telegram.desktop", "signal-desktop", "org.signal.signal", "element-desktop",
+  "im.riot.riot", "whatsapp-for-linux", "zapzap"]
+
+# Same program, Flatpak id -> pacman/AUR names
+[same_app]
+"io.mpv.Mpv" = ["mpv"]
+"org.videolan.VLC" = ["vlc"]
+"org.wireshark.Wireshark" = ["wireshark-qt"]
+"org.pipewire.Helvum" = ["helvum"]
+"org.rncbc.qpwgraph" = ["qpwgraph"]
+"org.libreoffice.LibreOffice" = ["libreoffice-fresh", "libreoffice-still"]
+"org.mozilla.firefox" = ["firefox"]
+"com.discordapp.Discord" = ["discord"]
+"org.gnome.baobab" = ["baobab"]
+"org.kde.kdenlive" = ["kdenlive"]
+"org.audacityteam.Audacity" = ["audacity"]
+"org.keepassxc.KeePassXC" = ["keepassxc"]
+"org.filezillaproject.Filezilla" = ["filezilla"]
+"org.remmina.Remmina" = ["remmina"]
+"org.godotengine.Godot" = ["godot"]
+"com.github.wwmm.easyeffects" = ["easyeffects"]
+"com.usebottles.bottles" = ["bottles"]
+"org.kde.falkon" = ["falkon"]
+"org.gnome.Boxes" = ["gnome-boxes"]
+"md.obsidian.Obsidian" = ["obsidian"]
+"com.google.Chrome" = ["google-chrome"]
+"com.microsoft.Edge" = ["microsoft-edge-stable-bin"]
+"org.zaproxy.ZAP" = ["zaproxy"]
+"org.telegram.desktop" = ["telegram-desktop"]
+"org.signal.Signal" = ["signal-desktop"]
+"com.obsproject.Studio" = ["obs-studio"]
+"org.kde.kate" = ["kate"]
+"com.visualstudio.code" = ["visual-studio-code-bin", "code"]
+"io.missioncenter.MissionCenter" = ["mission-center"]
+"org.gimp.GIMP" = ["gimp"]
+"org.inkscape.Inkscape" = ["inkscape"]
+"org.blender.Blender" = ["blender"]
+"org.kde.krita" = ["krita"]
+"org.qbittorrent.qBittorrent" = ["qbittorrent"]
+"com.github.tchx84.Flatseal" = ["flatseal"]
+"me.timschneeberger.jdsp4linux" = ["jamesdsp"]
+"dev.vencord.Vesktop" = ["vesktop", "vesktop-bin"]
+"com.moonlight_stream.Moonlight" = ["moonlight-qt"]
+
+# Your own verdicts. They add a finding; "needed by other packages" still wins.
+[note."ffmpeg4.4"]
+verdict = "junk"
+why = "Old ffmpeg 4.4, kept only for old apps. Remove it if nothing needs it."
+
+[note."openssl-1.1"]
+verdict = "review"
+why = "Old OpenSSL with no security updates. Keep only while an app needs it."
+
+[note."xterm"]
+verdict = "review"
+why = "Very basic old terminal. A few tools open it as a fallback; safe to remove if you use another terminal."
+
+[note."libreoffice-fresh"]
+verdict = "review"
+why = "Full office suite (about 450 MiB). Remove if you use the Flatpak LibreOffice or OnlyOffice instead."
+
+[note."downgrade"]
+verdict = "review"
+why = "Tool to go back to an older package version. Handy after a bad update."
+
+[note."net.mkiol.SpeechNote"]
+verdict = "big"
+why = "Speech-to-text app with offline AI models; models make it very big."
+
+[note."ttf-ms-fonts"]
+verdict = "review"
+why = "Microsoft fonts (Arial, Times...). Needed for Office files to look right."
+
+[protected]
+# The system list is in lists/protected.list (shared with the CLI). Add your own extra names here.
+packages = []
